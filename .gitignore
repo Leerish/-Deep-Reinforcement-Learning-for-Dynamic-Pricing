@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.env/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (IMPORTANT - don't upload raw data)
+data/raw/
+data/processed/
+
+# Results (optional: keep plots if you want)
+results/models/
+results/tables/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

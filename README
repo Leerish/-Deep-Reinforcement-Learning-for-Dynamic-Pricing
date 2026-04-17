@@ -1,0 +1,113 @@
+````markdown
+#  Deep Reinforcement Learning for Dynamic Pricing
+
+This project implements a reinforcement learning-based dynamic pricing system using real-world e-commerce interaction data (RetailRocket dataset).
+
+##  Overview
+
+Dynamic pricing is formulated as a **Markov Decision Process (MDP)**, where an agent learns to adjust product prices based on demand signals (views, carts, purchases) to maximize long-term revenue.
+
+The project simulates a pricing environment and evaluates both **heuristic baselines** and **deep reinforcement learning agents**.
+
+---
+
+##  Methods
+
+###  Baselines
+- Fixed Price Strategy
+- Random Pricing
+- Rule-Based Pricing (heuristic-driven)
+
+###  Reinforcement Learning
+- Deep Q-Network (DQN)
+- Proximal Policy Optimization (PPO)
+
+---
+
+##  Results
+
+| Policy        | Avg Revenue | Units Sold |
+|--------------|------------|------------|
+|  Rule-Based | **1579**   | 16.3       |
+|  Fixed Price | 1568       | 15.3       |
+|  PPO         | 1096       | **21.3**   |
+|  DQN         | 1042       | 17.6       |
+|  Random      | 1200       | 12.1       |
+
+---
+
+##  Key Insights
+
+- Rule-based strategy achieved the **highest revenue**, showing the strength of domain-driven heuristics  
+- PPO learned a **high-volume pricing strategy**, maximizing units sold but reducing profit margins  
+- RL agents demonstrated **adaptive but aggressive pricing behavior**, often depleting inventory faster  
+- DQN showed instability compared to PPO, highlighting challenges in value-based methods  
+
+---
+
+##  Project Structure
+
+```bash
+src/
+├── preprocess.py      # Data cleaning & feature engineering
+├── environment.py     # Custom Gymnasium RL environment
+├── baselines.py       # Baseline strategies
+├── train_dqn.py       # DQN training pipeline
+├── train_ppo.py       # PPO training pipeline
+├── evaluate.py        # Policy comparison & evaluation
+├── plots.py           # Visualization scripts
+
+data/
+├── raw/               # Original dataset (not included)
+├── processed/         # Processed features
+
+results/
+├── models/            # Trained RL models
+├── plots/             # Generated graphs
+├── tables/            # Evaluation results
+````
+
+##  Setup
+
+```bash
+conda create -n dynamic-pricing-rl python=3.10
+conda activate dynamic-pricing-rl
+pip install -r requirements.txt
+```
+
+##  Run
+
+```bash
+# Step 1: Preprocess data
+python src/preprocess.py
+
+# Step 2: Train models
+python src/train_dqn.py
+python src/train_ppo.py
+
+# Step 3: Evaluate all policies
+python src/evaluate.py
+
+# Step 4: Generate plots
+python src/plots.py
+```
+
+##  Future Work
+
+* Continuous pricing using DDPG (continuous action space)
+* Improved demand modeling with real price elasticity estimation
+* Hyperparameter tuning for PPO to outperform heuristics
+* Deployment as a real-time pricing system
+* Dashboard for visualization (Streamlit)
+
+---
+
+##  Key Takeaway
+
+This project demonstrates how reinforcement learning can be applied to **business optimization problems**, while also highlighting the importance of **strong baselines and domain knowledge** in real-world systems.
+
+---
+
+ If you found this useful, consider starring the repo!
+
+
